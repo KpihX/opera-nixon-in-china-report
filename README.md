@@ -29,6 +29,16 @@ make build
 
 `make check` runs the dash gate first. `make build` compiles with `latexmk` into `build/main.pdf`. The generated PDF alone is copied to the Gdrive course folder `final/`.
 
+## Verification contract
+
+`make check` runs the dash gate and the banned-Unicode gate. After each final build, render every page with `pdftoppm -png -r 110 build/main.pdf /var/tmp/.../page` and inspect each PNG. Run `uncanny`, `lynote-ai` and `houtini-ai` on `pdftotext build/main.pdf`. Record verdicts and timings in `FINAL.md`. Signals are not authorship proof.
+
+## Remotes
+
+`github` -> `git@github.com:KpihX/opera-nixon-in-china-report.git`
+`gitlab` -> `git@gitlab.com:kpihx-academic/k-x/opera-nixon-in-china-report.git`
+Push order: GitLab first, then GitHub.
+
 ## Source discipline
 
 Every quotation in the report has a dated source. English quotations are left in English. The Moodle libretto is incomplete at the end of Act III and is never used to support a final Nixon-Chou duet quotation. The 1987 analysis uses contemporary sources; the Carrasco analysis uses official and reviewed sources from 2023 and 2026.

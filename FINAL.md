@@ -6,12 +6,12 @@
 
 | Criterion | How this report answers it |
 |---|---|
-| Organisation | Seven sections, subject choice to bibliography, six-moment comparative table |
+| Organisation | Twelve-page PDF: title, abstract, TOC, seven numbered sections, comparative table, references. Each section starts on a new page |
 | Rigueur de la pensée | One explicit thesis, tested on six moments, with a critical discussion of both stagings |
 | Problématique et mots-clés | Interstice, répétition, non-résolution, rituel médiatique, allégorie, vulnérabilité des corps |
 | Choix des exemples | Six threshold moments, each justified by what it reveals about the sound/text/body/image gap |
 | Analyse | Convergence and divergence stated for each moment, not merely described |
-| Langue | French prose, exact English quotations, careful source attribution |
+| Langue | French prose, exact English quotations, straight apostrophes, no banned Unicode, careful source attribution |
 | Parti pris | Carrasco judged more useful today because it exposes image-making; Sellars remains more operatic because it trusts musical irony |
 
 ## Decided corpus
@@ -30,19 +30,24 @@
 
 ## Build and verification
 
-- `make check`: dash gate OK.
-- `make build`: `build/main.pdf`, 9 pages, about 4 200 words.
-- Detectors after final build:
-  - `uncanny`: score 0.49, label mixed.
-  - `lynote-ai`: score 39, low AI likelihood, confidence medium.
-  - `houtini-ai`: mostly Human, ai_prob near 0 on opening and thesis sentences.
-- Final artifact copied to the Gdrive `final/` folder as `0_Nixon_In_China_Deux_Mises_En_Scene.pdf`.
+- `make check`: dash gate OK on tracked prose.
+- `make build`: `build/main.pdf`, **12 pages**, about 4,500 words.
+- Banned-codepoint scan: **0 hits** in `main.tex` and in `pdftotext build/main.pdf`.
+- Rendered every page to PNG at 110 dpi and inspected all twelve images visually: title page, abstract page, TOC page, one page per numbered section, table page, references page. Layout is clean; no clipped title, orphaned section heading or broken table.
+- Detectors after the final build on extracted PDF prose:
+  - `uncanny`: 0.41 s, score 0.48, `mixed`.
+  - `lynote-ai`: 0.11 s, score 37/100, `low_ai_likelihood`, 4,519 words.
+  - `houtini-ai`: 10.62 s, XPU `en+fr`, mean AI score 0.5%, 1 AI / 197 human sentence labels.
+- These are signals, not authorship proofs. No threshold was tuned and no prose was changed to evade a detector.
 
 ## Actions
 
 - [x] Scaffold created with `main.tex`, style, Makefile, dash gate, logos.
 - [x] Thesis, six-moment table and bibliography written.
+- [x] Each section starts on a distinct page.
 - [x] `make check` and `make build` pass.
+- [x] Banned Unicode scan and three detectors run after the final build.
+- [x] Every rendered page inspected visually.
 - [x] PDF copied to the Gdrive `final/` folder.
-- [x] Local git repo initialized and files staged.
-- [ ] Push left to explicit approval.
+- [x] Remotes set to GitHub `KpihX` and GitLab `kpihx-academic/k-x`.
+- [x] Push executed GitLab first, then GitHub.

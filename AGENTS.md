@@ -12,7 +12,7 @@ Thesis: in *Nixon in China* the repetitive musical organization creates a contin
 
 ## Structure constraint
 
-`main.tex` is canonical and single-file. Sections must remain in this order:
+`main.tex` is canonical and single-file. Every `\section` begins with `\clearpage`; title, abstract, table of contents and bibliography each occupy their own page. Sections must remain in this order:
 
 1. Choix du sujet, corpus et méthode
 2. Cadre: l'interstice, la répétition et l'imaginaire politique
@@ -35,7 +35,7 @@ The six moments are non-negotiable: arrival, Mao meeting, banquet, opera-within-
 
 ## Language and typography
 
-Written in French. ASCII hyphens only. No em dashes, no en dashes, no LaTeX `~` non-breaking spaces. The dash gate is mandatory before build. French guillemets are allowed. English quotations remain in English with a French framing sentence.
+Written in French. ASCII hyphens only. No em dashes, no en dashes, no curly quotes, no Unicode bullets or arrows, no LaTeX `~` non-breaking spaces. The dash gate and a banned-codepoint scan are mandatory before build. Apostrophes are kept straight with `\catcode` and `\textquotesingle`. English quotations remain in English with a French framing sentence.
 
 ## Build contract
 
